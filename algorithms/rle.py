@@ -1,8 +1,8 @@
 # farklı karakter görünce indeksi kaydet
 def compress(buffer: str) -> str:
-    compressed = ''
+    compressed_parts = []
     if not buffer:
-        return compressed
+        return ''
 
     pre_char = buffer[0]
     indices = []
@@ -20,12 +20,25 @@ def compress(buffer: str) -> str:
     for finish_index in indices:
         run = buffer[start_index:finish_index]
         start_index = finish_index
-        compressed += str(len(run)) + ',' + run[0] + ';'
+        compressed_parts.append(f"{len(run)},{run[0]}")
 
-    return compressed[:-1]
+    return ';'.join(compressed_parts)
 
+#
 def decompress(buffer):
-    pass
+    decompressed = ''
+    length = ''
+    continue_counter = 0
+    for index, char in enumerate(buffer):
+        if continue_counter > 0:
+            continue_counter -= 1
+            continue
 
-text = 'ABBCCCDDDDEEEEE'
-print(compress(text))
+        if char.isdigit():
+            length += char
+        else:
+            decompressed += int(length) * buffer[index + 1]
+            length = ''
+            continue_counter += 2
+
+    return decompressed
